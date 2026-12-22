@@ -1,70 +1,318 @@
 const { google } = require("googleapis");
 
-const SPREADSHEET_ID = process.env.GOOGLE_SHEET_ID || "1aWm9m03xpZJlCjVa3Ad8zWemd4u2WJyAQkKWZYi2e0w";
-const SHEET_NAME = process.env.GOOGLE_WORKSHEET || "Responses";
-const HEADERS = ["Timestamp","Name","Roll No","Mobile Number","Email ID","Gender","College","Course","Year","Semester","Branch","Section"];
+const HEADERS = [
+  "Timestamp",
+  "Name",
+  "Roll No",
+  "Mobile Number",
+  "Email ID",
+  "Gender",
+  "College",
+  "Course",
+  "Year",
+  "Semester",
+  "Branch",
+  "Section"
+];
 
-function normalizePrivateKey(value="") {
-  return value.trim().replace(/^["']|["']$/g,"").replace(/\\n/g,"\n");
+const WORKSHEET = process.env.GOOGLE_WORKSHEET || "Responses";
+
+const NOT_APPLICABLE = "Not applicable";
+
+function sendJson(res, status, data) {
+  return res.status(status).json(data);
 }
-function clean(value){ return String(value ?? "").trim(); }
-function validEmail(value){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value); }
 
-module.exports = async (req,res) => {
-  res.setHeader("Access-Control-Allow-Origin","*");
-  res.setHeader("Access-Control-Allow-Methods","POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers","Content-Type");
-  if(req.method==="OPTIONS") return res.status(200).end();
-  if(req.method!=="POST") return res.status(405).json({error:"Method not allowed."});
+function clean(value) {
+  return String(value ?? "").trim();
+}
 
-  try{
-    const clientEmail=process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL;
-    const privateKey=normalizePrivateKey(process.env.GOOGLE_PRIVATE_KEY||"");
-    if(!SPREADSHEET_ID || !clientEmail || !privateKey) {
-      return res.status(500).json({error:"Google Sheets environment variables are missing. Check GOOGLE_SHEET_ID, GOOGLE_SERVICE_ACCOUNT_EMAIL and GOOGLE_PRIVATE_KEY in Vercel."});
-    }
-    const body=req.body||{};
-    const fields=["name","rollNo","mobile","email","gender","college","course","year","semester","branch","section"];
-    for(const field of fields) if(!clean(body[field])) return res.status(400).json({error:`Missing required field: ${field}`});
-    if(!/^[6-9][0-9]{9}$/.test(clean(body.mobile))) return res.status(400).json({error:"Invalid mobile number."});
-    if(!validEmail(clean(body.email))) return res.status(400).json({error:"Invalid email address."});
+function isOther(value) {
+  return value.toLowerCase() === "other";
+}
 
-    const auth=new google.auth.JWT({
-      email:clientEmail, key:privateKey,
-      scopes:["https://www.googleapis.com/auth/spreadsheets"]
+module.exports = async (req, res) => {
+
+  if (req.method !== "POST") {
+    return sendJson(res, 405, {
+      success: false,
+      message: "Method not allowed."
     });
-    const sheets=google.sheets({version:"v4",auth});
-    const metadata=await sheets.spreadsheets.get({spreadsheetId:SPREADSHEET_ID});
-    const sheetExists=(metadata.data.sheets||[]).some(s=>s.properties.title===SHEET_NAME);
-    if(!sheetExists) return res.status(400).json({error:`Create a tab named "${SHEET_NAME}" in the new spreadsheet.`});
-
-    const headerResult=await sheets.spreadsheets.values.get({
-      spreadsheetId:SPREADSHEET_ID,range:`'${SHEET_NAME}'!A1:L1`
-    });
-    const existing=headerResult.data.values?.[0]||[];
-    if(existing.length===0){
-      await sheets.spreadsheets.values.update({
-        spreadsheetId:SPREADSHEET_ID,range:`'${SHEET_NAME}'!A1:L1`,
-        valueInputOption:"RAW",requestBody:{values:[HEADERS]}
-      });
-    } else if(HEADERS.some((h,i)=>existing[i]!==h)){
-      return res.status(400).json({error:"The Responses tab headers do not match the required 12-column format. Please correct row 1."});
-    }
-
-    const values=[[
-      new Date().toISOString(),clean(body.name),clean(body.rollNo),
-      clean(body.mobile),clean(body.email),clean(body.gender),
-      clean(body.college),clean(body.course),clean(body.year),
-      clean(body.semester),clean(body.branch),clean(body.section)
-    ]];
-    await sheets.spreadsheets.values.append({
-      spreadsheetId:SPREADSHEET_ID,range:`'${SHEET_NAME}'!A:L`,
-      valueInputOption:"USER_ENTERED",insertDataOption:"INSERT_ROWS",
-      requestBody:{values}
-    });
-    return res.status(200).json({success:true,message:"Registration saved."});
-  }catch(error){
-    console.error("Registration error:",error);
-    return res.status(500).json({error:"Unable to save registration. Check Vercel function logs and spreadsheet sharing permissions."});
   }
+
+  try {
+
+    // STEP 1: Environment variables
+
+    const spreadsheetId =
+      process.env.GOOGLE_SHEET_ID?.trim();
+
+    const clientEmail =
+      process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL?.trim();
+
+    const privateKey =
+      process.env.GOOGLE_PRIVATE_KEY
+        ?.replace(/\\n/g, "\n")
+        .trim();
+
+    // STEP 2: Check configuration
+
+    const missing = [];
+
+    if (!spreadsheetId) missing.push("GOOGLE_SHEET_ID");
+    if (!clientEmail) missing.push("GOOGLE_SERVICE_ACCOUNT_EMAIL");
+    if (!privateKey) missing.push("GOOGLE_PRIVATE_KEY");
+
+    if (missing.length > 0) {
+      return sendJson(res, 500, {
+        success: false,
+        message: "Missing Vercel variables: " + missing.join(", ")
+      });
+    }
+
+    // STEP 3: Read registration details
+
+    const {
+      name,
+      rollNo,
+      mobile,
+      email,
+      gender,
+      college,
+      course,
+      year,
+      semester,
+      branch,
+      section
+    } = req.body || {};
+
+    const values = [
+      clean(name),
+      clean(rollNo),
+      clean(mobile),
+      clean(email),
+      clean(gender),
+      clean(college),
+      clean(course),
+      clean(year),
+      clean(semester),
+      clean(branch),
+      clean(section)
+    ];
+
+    const fieldNames = [
+      "Name",
+      "Roll Number",
+      "Mobile Number",
+      "Email ID",
+      "Gender",
+      "College",
+      "Course",
+      "Year",
+      "Semester",
+      "Branch",
+      "Section"
+    ];
+
+    // STEP 4: Required field validation
+
+    for (let i = 0; i < values.length; i++) {
+
+      if (!values[i]) {
+        return sendJson(res, 400, {
+          success: false,
+          message: "Please provide " + fieldNames[i] + "."
+        });
+      }
+
+    }
+
+    // STEP 5: Reject Other
+
+    if (isOther(clean(gender))) {
+      return sendJson(res, 400, {
+        success: false,
+        message: "Invalid gender selection."
+      });
+    }
+
+    const academicValues = [
+      college,
+      course,
+      year,
+      semester,
+      branch,
+      section
+    ];
+
+    for (const value of academicValues) {
+
+      if (isOther(clean(value))) {
+        return sendJson(res, 400, {
+          success: false,
+          message: "Other is not an allowed academic option."
+        });
+      }
+
+    }
+
+    // STEP 6: Validate gender
+
+    const allowedGenders = [
+      "Male",
+      "Female",
+      "Prefer not to say"
+    ];
+
+    if (!allowedGenders.includes(clean(gender))) {
+      return sendJson(res, 400, {
+        success: false,
+        message: "Invalid gender selection."
+      });
+    }
+
+    // STEP 7: Validate mobile number
+
+    if (!/^[6-9][0-9]{9}$/.test(clean(mobile))) {
+      return sendJson(res, 400, {
+        success: false,
+        message: "Invalid 10-digit Indian mobile number."
+      });
+    }
+
+    // STEP 8: Validate email
+
+    if (!/^[^\s@]+@[^\s@]+\.(com|in|org)$/i.test(clean(email))) {
+      return sendJson(res, 400, {
+        success: false,
+        message: "Please enter a valid email address ending with .com, .in, or .org."
+      });
+    }
+
+    // STEP 9: Google credentials
+
+    const credentials = {
+      type: "service_account",
+      client_email: clientEmail,
+      private_key: privateKey,
+      token_uri: "https://oauth2.googleapis.com/token"
+    };
+
+    // STEP 10: Authenticate
+
+    const auth = new google.auth.GoogleAuth({
+      credentials,
+      scopes: [
+        "https://www.googleapis.com/auth/spreadsheets"
+      ]
+    });
+
+    const client = await auth.getClient();
+
+    const sheets = google.sheets({
+      version: "v4",
+      auth: client
+    });
+
+    // STEP 11: Verify spreadsheet access
+
+    const spreadsheet = await sheets.spreadsheets.get({
+      spreadsheetId
+    });
+
+    const worksheetExists =
+      spreadsheet.data.sheets?.some(
+        sheet => sheet.properties?.title === WORKSHEET
+      );
+
+    if (!worksheetExists) {
+      return sendJson(res, 400, {
+        success: false,
+        message: "Worksheet '" + WORKSHEET + "' not found."
+      });
+    }
+
+    const safeWorksheet =
+      "'" + WORKSHEET.replace(/'/g, "''") + "'";
+
+    // STEP 12: Verify headers
+
+    const headerResponse =
+      await sheets.spreadsheets.values.get({
+        spreadsheetId,
+        range: `${safeWorksheet}!A1:L1`
+      });
+
+    const existingHeaders =
+      headerResponse.data.values?.[0] || [];
+
+    if (existingHeaders.length === 0) {
+
+      await sheets.spreadsheets.values.update({
+        spreadsheetId,
+        range: `${safeWorksheet}!A1:L1`,
+        valueInputOption: "RAW",
+        requestBody: {
+          values: [HEADERS]
+        }
+      });
+
+    } else {
+
+      const headersMatch = HEADERS.every(
+        (header, index) =>
+          existingHeaders[index] === header
+      );
+
+      if (!headersMatch) {
+        return sendJson(res, 500, {
+          success: false,
+          message: "Google Sheet headers do not match."
+        });
+      }
+
+    }
+
+    // STEP 13: Prepare registration row
+
+    const row = [
+      new Date().toISOString(),
+      ...values
+    ];
+
+    // STEP 14: Save to Google Sheets
+
+    await sheets.spreadsheets.values.append({
+      spreadsheetId,
+      range: `${safeWorksheet}!A:L`,
+      valueInputOption: "RAW",
+      insertDataOption: "INSERT_ROWS",
+      requestBody: {
+        values: [row]
+      }
+    });
+
+    console.log("Registration saved successfully.");
+
+    return sendJson(res, 200, {
+      success: true,
+      message: "Registration completed successfully."
+    });
+
+  } catch (error) {
+
+    console.error("Registration error:", {
+      message: error.message,
+      code: error.code,
+      status: error.response?.status,
+      details: error.response?.data?.error?.message
+    });
+
+    return sendJson(res, 500, {
+      success: false,
+      message: "Unable to submit registration. Please try again later."
+    });
+
+  }
+
 };
