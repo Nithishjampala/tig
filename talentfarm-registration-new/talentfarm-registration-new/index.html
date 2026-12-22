@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Talentfarm Student Registration</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="brand">
+      <img src="/talentfarm-logo.png" alt="Talentfarm" onerror="this.style.display='none'">
+      <div><h1>Student Registration</h1><p>Talentfarm</p></div>
+    </header>
+    <form id="registrationForm" novalidate>
+      <h2>Personal Details</h2>
+      <div class="grid">
+        <label>Full Name<input id="name" name="name" required autocomplete="name"></label>
+        <label>Roll Number<input id="rollNo" name="rollNo" required></label>
+        <label>Mobile Number<input id="mobile" name="mobile" inputmode="numeric" maxlength="10" required></label>
+        <label>Email ID<input id="email" name="email" type="email" required></label>
+        <label>Gender<select id="gender" name="gender" required><option value="">Select gender</option><option>Male</option><option>Female</option><option>Prefer not to say</option></select></label>
+      </div>
+      <h2>Academic Details</h2>
+      <div class="grid">
+        <label>College<select id="college" required><option value="">Select college</option></select></label>
+        <label>Course<select id="course" required disabled><option value="">Select course</option></select></label>
+        <label>Year<select id="year" required disabled><option value="">Select year</option></select></label>
+        <label>Semester<select id="semester" required disabled><option value="">Select semester</option></select></label>
+        <label>Branch<select id="branch" required disabled><option value="">Select branch</option></select></label>
+        <label>Section<select id="section" required disabled><option value="">Select section</option></select></label>
+      </div>
+      <p class="support">Facing any difficulties while filling out this form? Please contact us for assistance:
+        <a href="mailto:support@talentfarm.ai">support@talentfarm.ai</a>
+      </p>
+      <button id="submitButton" type="submit">Submit Registration</button>
+      <p id="message" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>
