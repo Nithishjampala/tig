@@ -6,7 +6,7 @@
       "year": "1",
       "semester": "1",
       "branch": "CST",
-      "section": ""
+      "section": "Not applicable"
     },
     {
       "college": "JLDCEM",
@@ -14,7 +14,7 @@
       "year": "1",
       "semester": "1",
       "branch": "ETCE",
-      "section": ""
+      "section": "Not applicable"
     },
     {
       "college": "JLDCEM",
@@ -22,7 +22,7 @@
       "year": "1",
       "semester": "1",
       "branch": "EE",
-      "section": ""
+      "section": "Not applicable"
     },
     {
       "college": "JLDCEM",
@@ -30,7 +30,7 @@
       "year": "1",
       "semester": "1",
       "branch": "AE",
-      "section": ""
+      "section": "Not applicable"
     },
     {
       "college": "JLDCEM",
@@ -38,7 +38,7 @@
       "year": "1",
       "semester": "1",
       "branch": "CE",
-      "section": ""
+      "section": "Not applicable"
     },
     {
       "college": "JLDCEM",
@@ -46,7 +46,7 @@
       "year": "1",
       "semester": "1",
       "branch": "ME",
-      "section": ""
+      "section": "Not applicable"
     },
     {
       "college": "JLDCEM",
@@ -54,7 +54,7 @@
       "year": "2",
       "semester": "3",
       "branch": "CST",
-      "section": ""
+      "section": "Not applicable"
     },
     {
       "college": "JLDCEM",
@@ -62,7 +62,7 @@
       "year": "2",
       "semester": "3",
       "branch": "ETCE",
-      "section": ""
+      "section": "Not applicable"
     },
     {
       "college": "JLDCEM",
@@ -70,7 +70,7 @@
       "year": "2",
       "semester": "3",
       "branch": "EE",
-      "section": ""
+      "section": "Not applicable"
     },
     {
       "college": "JLDCEM",
@@ -78,7 +78,7 @@
       "year": "2",
       "semester": "3",
       "branch": "AE",
-      "section": ""
+      "section": "Not applicable"
     },
     {
       "college": "JLDCEM",
@@ -86,7 +86,7 @@
       "year": "2",
       "semester": "3",
       "branch": "CE",
-      "section": ""
+      "section": "Not applicable"
     },
     {
       "college": "JLDCEM",
@@ -94,7 +94,7 @@
       "year": "2",
       "semester": "3",
       "branch": "ME",
-      "section": ""
+      "section": "Not applicable"
     },
     {
       "college": "JLDCEM",
@@ -102,7 +102,7 @@
       "year": "3",
       "semester": "5",
       "branch": "CST",
-      "section": ""
+      "section": "Not applicable"
     },
     {
       "college": "JLDCEM",
@@ -110,7 +110,7 @@
       "year": "3",
       "semester": "5",
       "branch": "ETCE",
-      "section": ""
+      "section": "Not applicable"
     },
     {
       "college": "JLDCEM",
@@ -118,7 +118,7 @@
       "year": "3",
       "semester": "5",
       "branch": "EE",
-      "section": ""
+      "section": "Not applicable"
     },
     {
       "college": "JLDCEM",
@@ -126,7 +126,7 @@
       "year": "3",
       "semester": "5",
       "branch": "AE",
-      "section": ""
+      "section": "Not applicable"
     },
     {
       "college": "JLDCEM",
@@ -134,7 +134,7 @@
       "year": "3",
       "semester": "5",
       "branch": "CE",
-      "section": ""
+      "section": "Not applicable"
     },
     {
       "college": "JLDCEM",
@@ -142,7 +142,7 @@
       "year": "3",
       "semester": "5",
       "branch": "ME",
-      "section": ""
+      "section": "Not applicable"
     },
     {
       "college": "JLDEMC",
@@ -358,7 +358,7 @@
       "year": "1",
       "semester": "1",
       "branch": "Biotech",
-      "section": "A"
+      "section": "Not applicable"
     },
     {
       "college": "TBIT",
@@ -366,7 +366,7 @@
       "year": "1",
       "semester": "1",
       "branch": "CSE",
-      "section": "A"
+      "section": "Not applicable"
     },
     {
       "college": "TBIT",
@@ -374,7 +374,7 @@
       "year": "1",
       "semester": "1",
       "branch": "CSE-AIML",
-      "section": "A"
+      "section": "Not applicable"
     },
     {
       "college": "TBIT",
@@ -382,7 +382,7 @@
       "year": "1",
       "semester": "1",
       "branch": "CSE-CS",
-      "section": "A"
+      "section": "Not applicable"
     },
     {
       "college": "TBIT",
@@ -390,7 +390,7 @@
       "year": "1",
       "semester": "1",
       "branch": "ECE",
-      "section": "A"
+      "section": "Not applicable"
     },
     {
       "college": "TBIT",
@@ -398,7 +398,7 @@
       "year": "1",
       "semester": "1",
       "branch": "EE",
-      "section": "A"
+      "section": "Not applicable"
     },
     {
       "college": "TBIT",
@@ -406,7 +406,7 @@
       "year": "2",
       "semester": "3",
       "branch": "CSE",
-      "section": "A"
+      "section": "Not applicable"
     },
     {
       "college": "TBIT",
@@ -414,7 +414,7 @@
       "year": "2",
       "semester": "3",
       "branch": "CSE-AIML",
-      "section": "A"
+      "section": "Not applicable"
     },
     {
       "college": "TBIT",
@@ -422,7 +422,7 @@
       "year": "2",
       "semester": "3",
       "branch": "ECE",
-      "section": "A"
+      "section": "Not applicable"
     },
     {
       "college": "TBIT",
@@ -430,7 +430,7 @@
       "year": "2",
       "semester": "3",
       "branch": "IT",
-      "section": "A"
+      "section": "Not applicable"
     },
     {
       "college": "TBIT",
@@ -438,7 +438,7 @@
       "year": "3",
       "semester": "5",
       "branch": "CSE",
-      "section": "A"
+      "section": "Not applicable"
     },
     {
       "college": "TBIT",
@@ -446,7 +446,7 @@
       "year": "3",
       "semester": "5",
       "branch": "CSE-AIML",
-      "section": "A"
+      "section": "Not applicable"
     },
     {
       "college": "TBIT",
@@ -454,7 +454,7 @@
       "year": "3",
       "semester": "5",
       "branch": "ECE",
-      "section": "A"
+      "section": "Not applicable"
     },
     {
       "college": "TBIT",
@@ -462,31 +462,31 @@
       "year": "3",
       "semester": "5",
       "branch": "IT",
-      "section": "A"
+      "section": "Not applicable"
     },
     {
       "college": "TBIT",
       "course": "BCA",
       "year": "1",
       "semester": "2",
-      "branch": "IT",
-      "section": "A"
+      "branch": "Not applicable",
+      "section": "Not applicable"
     },
     {
       "college": "TBIT",
       "course": "BCA",
       "year": "2",
       "semester": "5",
-      "branch": "IT",
-      "section": "A"
+      "branch": "Not applicable",
+      "section": "Not applicable"
     },
     {
       "college": "TBIT",
       "course": "BCA",
       "year": "3",
       "semester": "7",
-      "branch": "IT",
-      "section": "A"
+      "branch": "Not applicable",
+      "section": "Not applicable"
     },
     {
       "college": "TCH",
@@ -501,7 +501,7 @@
       "course": "BBA",
       "year": "2",
       "semester": "3",
-      "branch": "BUSINESS ADMINISTRATION",
+      "branch": "Not applicable",
       "section": "B"
     },
     {
@@ -525,7 +525,7 @@
       "course": "BCA",
       "year": "2",
       "semester": "3",
-      "branch": "COMPUTER APPLICATIONS",
+      "branch": "Not applicable",
       "section": "B"
     },
     {
@@ -573,7 +573,7 @@
       "course": "BBA",
       "year": "4",
       "semester": "7",
-      "branch": "BUSINESS ADMINISTRATION",
+      "branch": "Not applicable",
       "section": "B"
     },
     {
@@ -597,7 +597,7 @@
       "course": "BCA",
       "year": "4",
       "semester": "7",
-      "branch": "BUSINESS ADMINISTRATION",
+      "branch": "Not applicable",
       "section": "B"
     },
     {
@@ -605,8 +605,8 @@
       "course": "BBA",
       "year": "4",
       "semester": "7",
-      "branch": "BUSINESS ADMINISTRATION",
-      "section": "B"
+      "branch": "Not applicable",
+      "section": "Not applicable"
     },
     {
       "college": "TIIT",
@@ -614,15 +614,15 @@
       "year": "4",
       "semester": "7",
       "branch": "HOSPITAL MANAGEMENT",
-      "section": "B"
+      "section": "Not applicable"
     },
     {
       "college": "TIIT",
       "course": "BCA",
       "year": "4",
       "semester": "7",
-      "branch": "HOSPITAL MANAGEMENT",
-      "section": "B"
+      "branch": "Not applicable",
+      "section": "Not applicable"
     }
   ]
 }
