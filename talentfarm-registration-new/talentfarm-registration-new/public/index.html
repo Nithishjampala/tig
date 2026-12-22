@@ -1,218 +1,45 @@
-
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
   <title>Talentfarm Student Registration</title>
-
   <link rel="stylesheet" href="/styles.css">
 </head>
-
 <body>
-
   <main class="page">
-
     <header class="brand">
-      <img
-        src="/talentfarm-logo.png"
-        alt="Talentfarm"
-        onerror="this.style.display='none'"
-      >
-
-      <div>
-        <h1>Talentfarm Student Registration Form</h1>
-      </div>
+      <img src="/talentfarm-logo.png" alt="Talentfarm" onerror="this.style.display='none'">
+      <div><h1>Talentfarm Student Registration Form</h1></div>
     </header>
-
     <form id="registrationForm" novalidate>
-
-      <!-- PERSONAL DETAILS -->
-
       <h2>Personal Details</h2>
-
       <div class="grid">
-
-        <label>
-          Full Name *
-          <input
-            id="name"
-            name="name"
-            type="text"
-            required
-            autocomplete="name"
-            placeholder="Enter your full name"
-          >
-        </label>
-
-        <label>
-          Roll Number *
-          <input
-            id="rollNo"
-            name="rollNo"
-            type="text"
-            required
-            placeholder="Enter your roll number"
-          >
-        </label>
-
-        <label>
-          Mobile Number *
-          <input
-            id="mobile"
-            name="mobile"
-            type="tel"
-            inputmode="numeric"
-            maxlength="10"
-            minlength="10"
-            pattern="[6-9][0-9]{9}"
-            required
-            placeholder="Enter 10-digit mobile number"
-          >
-        </label>
-
-        <label>
-          Email ID *
-          <input
-            id="email"
-            name="email"
-            type="email"
-            required
-            placeholder="Enter your official college email ID"
-          >
-        </label>
-
+        <label>Full Name<input id="name" name="name" required autocomplete="name"></label>
+        <label>Roll Number<input id="rollNo" name="rollNo" required></label>
+        <label>Mobile Number<input id="mobile" name="mobile" inputmode="numeric" maxlength="10" required></label>
+        <label>Email ID<input id="email" name="email" type="email" required></label>
         <small class="email-note">
-          *Provide your official college email ID.
+          *Provide your official college email id.
         </small>
-
-        <label>
-          Gender *
-          <select
-            id="gender"
-            name="gender"
-            required
-          >
-            <option value="">Select gender</option>
-            <option value="Male">Male</option>
-            <option value="Female">Female</option>
-            <option value="Prefer not to say">Prefer not to say</option>
-          </select>
-        </label>
-
+        <label>Gender<select id="gender" name="gender" required><option value="">Select gender</option><option>Male</option><option>Female</option><option>Prefer not to say</option></select></label>
       </div>
-
-      <!-- ACADEMIC DETAILS -->
-
       <h2>Academic Details</h2>
-
       <div class="grid">
-
-        <label>
-          College *
-          <select
-            id="college"
-            name="college"
-            required
-          >
-            <option value="">Select college</option>
-          </select>
-        </label>
-
-        <label>
-          Course *
-          <select
-            id="course"
-            name="course"
-            required
-            disabled
-          >
-            <option value="">Select course</option>
-          </select>
-        </label>
-
-        <label>
-          Year *
-          <select
-            id="year"
-            name="year"
-            required
-            disabled
-          >
-            <option value="">Select year</option>
-          </select>
-        </label>
-
-        <label>
-          Semester *
-          <select
-            id="semester"
-            name="semester"
-            required
-            disabled
-          >
-            <option value="">Select semester</option>
-          </select>
-        </label>
-
-        <label>
-          Branch *
-          <select
-            id="branch"
-            name="branch"
-            required
-            disabled
-          >
-            <option value="">Select branch</option>
-          </select>
-        </label>
-
-        <label>
-          Section *
-          <select
-            id="section"
-            name="section"
-            required
-            disabled
-          >
-            <option value="">Select section</option>
-          </select>
-        </label>
-
+        <label>College<select id="college" required><option value="">Select college</option></select></label>
+        <label>Course<select id="course" required disabled><option value="">Select course</option></select></label>
+        <label>Year<select id="year" required disabled><option value="">Select year</option></select></label>
+        <label>Semester<select id="semester" required disabled><option value="">Select semester</option></select></label>
+        <label>Branch<select id="branch" required disabled><option value="">Select branch</option></select></label>
+        <label>Section<select id="section" required disabled><option value="">Select section</option></select></label>
       </div>
-
-      <!-- SUPPORT INFORMATION -->
-
-      <p class="support">
-        <strong>Facing any difficulties while filling out this form?</strong>
-        Please contact us for assistance:
-
-        <a href="mailto:support@talentfarm.ai">
-          support@talentfarm.ai
-        </a>
+      <p class="support">Facing any difficulties while filling out this form? Please contact us for assistance:
+        <a href="mailto:support@talentfarm.ai">support@talentfarm.ai</a>
       </p>
-
-      <!-- SUBMIT -->
-
-      <button
-        id="submitButton"
-        type="submit"
-      >
-        Submit Registration
-      </button>
-
-      <p
-        id="message"
-        role="status"
-        aria-live="polite"
-      ></p>
-
+      <button id="submitButton" type="submit">Submit Registration</button>
+      <p id="message" role="status" aria-live="polite"></p>
     </form>
-
   </main>
-
   <script src="/app.js" defer></script>
-
 </body>
 </html>
